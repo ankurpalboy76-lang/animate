@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Video Section</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #021027;
+        font-family: Poppins, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .video-container {
+        width: 90%;
+        max-width: 900px;
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255,255,255,0.15);
+        box-shadow: 0 0 40px rgba(0,182,255,0.25);
+    }
+
+    video {
+        width: 100%;
+        display: block;
+        border-radius: 20px;
+    }
+
+    /* Play Button Overlay */
+    .play-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        backdrop-filter: blur(10px);
+        background: rgba(255,255,255,0.1);
+        border: 2px solid rgba(255,255,255,0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 0 25px rgba(0,180,255,0.3);
+    }
+
+    .play-btn:hover {
+        transform: translate(-50%, -50%) scale(1.08);
+        box-shadow: 0 0 40px rgba(0,200,255,0.4);
+    }
+
+    .play-btn div {
+        width: 0;
+        height: 0;
+        border-left: 30px solid #fff;
+        border-top: 18px solid transparent;
+        border-bottom: 18px solid transparent;
+        margin-left: 5px;
+    }
+</style>
+</head>
+<body>
+
+<div class="video-container">
+    <video id="myVideo" poster="poster.jpg">
+        <source src="clipfly-ai-20251123110247.mp4" type="video/mp4">
+    </video>
+
+    <div class="play-btn" id="playButton">
+        <div></div>
+    </div>
+</div>
+
+<script>
+    const video = document.getElementById("myVideo");
+    const playBtn = document.getElementById("playButton");
+
+    playBtn.addEventListener("click", () => {
+        video.play();
+        playBtn.style.display = "none";
+    });
+
+    video.addEventListener("pause", () => {
+        playBtn.style.display = "flex";
+    });
+</script>
+
+</body>
+</html>
